@@ -1,5 +1,9 @@
 # 测试与实测范围
 
+## 0.2.2 / DSH 0.2.1-rc.2
+
+在独立副本使用精确目标DSH依赖和Cordis4.0.5完成Host/Client类型检查及既有离线测试。只移除已废弃的invariant开发依赖；没有修改生产TS或Python worker。原生GUI与整套新profile验收由部署阶段单独核实，不将跳过的原生测试算作通过。下节为前一版本历史记录。
+
 ## 0.2.1 兼容性验证
 
 兼容目标为 DSH **0.2.0-rc.2**，DSH peer/development/engine 均精确锁定此版本，Cordis 保持 `4.0.4`。在不接触 live profile 的独立 Git clone 中安装依赖、执行 Host/Client typecheck、118 个 JS/组件/HTTP/broker/权限测试、6 个标准库 Python 测试以及 55 个 worker mock/清理测试；构建与 package check 通过。原生 GUI 测试明确跳过，本次没有启动显示、驱动实际桌面或停止任何 live worker。

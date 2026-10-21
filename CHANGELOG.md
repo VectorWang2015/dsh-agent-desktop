@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — DSH 0.2.1-rc.2 compatibility
+
+- Pin target DSH dependencies to 0.2.1-rc.2 and Cordis 4.0.5; remove the retired invariant development dependency.
+- Preserve worker, ownership, epoch, permissions and input behavior; no production logic change was needed for the target API.
+- Run target dependency type checks and offline tests; do not interpret this as permission to close live desktop applications.
+
 ## 0.2.1 — DSH 0.2.0-rc.2 compatibility
 
 - Pin all DSH peer/development dependencies and the Host engine to `0.2.0-rc.2`; package checks reject mismatched DSH versions.
