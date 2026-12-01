@@ -1,5 +1,13 @@
 # 测试与实测范围
 
+## 0.2.3 / DSH 0.2.2-rc.5
+
+旧版插件 0.2.2 只声明 DSH 0.2.1-rc.2 和 Cordis 4.0.5；不能把它的通过记录当作 RC5 支持。候选版在独立 clone 中以 Node 24.23.0、pnpm 11.28.5 使用公共 registry 的精确 RC5 依赖和 Cordis 4.1.0 验证。RC5 的 attachment、llm、sandbox 和 subprocess 依赖新的 dsh-error peer；显式提供开发依赖，使用 `pnpm peers check` 验证，而不是忽略 peer 冲突。
+
+Host/Client 类型检查、119 个 Vitest 用例、6 个标准库 Python 测试通过。另用锁定 wheels 执行 55 个 worker mock/清理用例（含前述 6 项中的 3 个清理用例，不重复累加）。新增用例将插件挂在真实 Cordis 与 RC5 SandboxPolicy 服务上，合成 session 的 read-only/workspace-write 均优先于完全权限的部署默认值；撤销覆盖后才到达参数检查，整个过程不生成 worker。模拟后端还覆盖 HTTP 鉴权、接管令牌与 epoch；jsdom 验证侧栏注册及卸载。重新构建的三个 lib 文件与旧版字节一致。未执行 5 个显式原生 GUI 用例，未验证真实显示、宿主应用或线上 profile。
+
+固定旧提交 `5e51e1f` 的独立基线使用原 lock 与旧 DSH peers，Host/Client 类型、118 个 Vitest 和 6 个标准库 Python 用例通过（5 个 GUI 用例跳过）。另将候选 tarball 解包到空的测试 profile，真实 RC5 CLI 的 `--dump-config` 在标准 base/web 上合成 203 行，桌面行恰好一条；只挂桌面包的最小 profile 执行 `--dump-config-schema` 正常退出、包含桌面配置且无诊断。两项均仅做静态 dump，没有启动 DSH 服务。
+
 ## 0.2.2 / DSH 0.2.1-rc.2
 
 在独立副本使用精确目标DSH依赖和Cordis4.0.5完成Host/Client类型检查及既有离线测试。只移除已废弃的invariant开发依赖；没有修改生产TS或Python worker。原生GUI与整套新profile验收由部署阶段单独核实，不将跳过的原生测试算作通过。下节为前一版本历史记录。

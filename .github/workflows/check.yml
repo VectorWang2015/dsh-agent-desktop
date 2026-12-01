@@ -9,14 +9,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.7.0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          node-version: 24.23.0
+      - uses: pnpm/action-setup@v4  # Uses package.json's exact packageManager.
+      - run: pnpm install --frozen-lockfile --strict-peer-dependencies
+      - run: pnpm peers check
       - run: pnpm run check
       - name: Check native worker logic without a desktop
         run: |

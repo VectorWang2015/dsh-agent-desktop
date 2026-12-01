@@ -9,7 +9,7 @@ const read = path => readFile(resolve(root, path), 'utf8')
 const manifest = JSON.parse(await read('package.json'))
 assert.equal(manifest.name, 'dsh-agent-desktop')
 assert.equal(manifest.type, 'module')
-assert.equal(manifest.engines.dsh, '0.2.1-rc.2')
+assert.equal(manifest.engines.dsh, '0.2.2-rc.5')
 for (const section of ['peerDependencies', 'devDependencies']) {
   for (const [name, version] of Object.entries(manifest[section])) {
     if (name.startsWith('@deepseek-ai/dsh-')) assert.equal(version, manifest.engines.dsh, `${section}.${name} must match the tested DSH release`)

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
 import * as plugin from '../src/index.ts'
 
 const contexts: Context[] = []
@@ -45,6 +46,28 @@ describe('DSH session permission admission', () => {
       })
     }
   }
+  it('honors the RC5 policy service’s per-session projection over its deployment default', async () => {
+    const ctx = new Context()
+    contexts.push(ctx)
+    const tools = new Map<string, ToolDefinition>()
+    const spawn = vi.fn(() => { throw new Error('A native worker must never start in this fixture') })
+    const session = { id: 'fixture', header: { cwd: '/fixture' } }
+    let mode: 'read-only' | 'workspace-write' | null = 'read-only'
+    ctx.provide('tools', { register: (tool: ToolDefinition) => tools.set(tool.name, tool) } as never)
+    ctx.provide('sessions', {} as never)
+    ctx.provide('subprocess', { spawn } as never)
+    ctx.provide('sessionProjections', { register: () => ({ stateOf: (target: unknown) => target === session ? mode : null }) } as never)
+    await ctx.plugin(SandboxPolicy, { mode: 'danger-full-access' }).await()
+    await ctx.plugin(plugin).await()
+    // Invalid cwd proves the admission path without ever reaching native setup on grant.
+    const start = () => tools.get('desktop_start')!.execute({ cwd: 'relative' }, { agent: { session }, signal: new AbortController().signal } as never)
+    await expect(start()).rejects.toMatchObject({ code: 'permission-denied' })
+    mode = 'workspace-write'
+    await expect(start()).rejects.toMatchObject({ code: 'permission-denied' })
+    mode = null
+    await expect(start()).rejects.toMatchObject({ code: 'bad-cwd' })
+    expect(spawn).not.toHaveBeenCalled()
+  })
   it('resolves the current session policy for every mutation, not at activation', async () => {
     const f = await boot('danger-full-access')
     await expect(f.execute('desktop_start', { cwd: 'relative' })).rejects.toMatchObject({ code: 'bad-cwd' })

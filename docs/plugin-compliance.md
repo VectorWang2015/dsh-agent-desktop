@@ -1,17 +1,17 @@
 # DSH 插件规范核对
 
-适用基线：DSH **0.2.1-rc.2**。本项目是外部插件，不冒用官方 monorepo 包名，也不把社区商店格式当成 DSH 核心加载或权限协议。
+适用基线：DSH **0.2.2-rc.5**。本项目是外部插件，不冒用官方 monorepo 包名，也不把社区商店格式当成 DSH 核心加载或权限协议。
 
 ## 官方依据
 
-- [插件发布与安装](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.1-rc.2/docs/user/develop/basic/publish.md)
-- [插件配置](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.1-rc.2/docs/user/develop/basic/config.md)
-- [Package manifest](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.1-rc.2/packages/util/package-manifest/README.md)
-- [Client modules](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.1-rc.2/packages/client/modules/README.md)
-- [右侧栏](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.1-rc.2/packages/client/ui-sidebar-right/README.md)
-- [展示元数据读取实现](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.1-rc.2/packages/boot/app-boot/src/package-meta.ts)
+- [插件发布与安装](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/develop/basic/publish.md)
+- [插件配置](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/develop/basic/config.md)
+- [Package manifest](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/util/package-manifest/README.md)
+- [Client modules](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/client/modules/README.md)
+- [右侧栏](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/client/ui-sidebar-right/README.md)
+- [展示元数据读取实现](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/boot/app-boot/src/package-meta.ts)
 
-以上依据链接固定到官方 `dsh-v0.2.1-rc.2` tag；本次适配核对了插件实际消费的 Host 和 Client API，并执行类型与无 GUI 回归检查。
+以上依据链接固定到官方 `dsh-v0.2.2-rc.5` tag；本次适配核对了插件实际消费的 Host 和 Client API，并执行类型与无 GUI 回归检查。
 
 ## 核对结果
 
@@ -20,7 +20,7 @@
 | Bundle | `package.json.dsh.bundle.patch` 指向 YAML 数组；插件行按真实 npm 包名 `dsh-agent-desktop` 加载 |
 | Host entry | ESM，named `name` / `inject` / `Config` / `apply`，没有混用 default export |
 | Config | 同名 interface 与 Schemastery schema；YAML 覆写；不宣称存在自动 GUI 设置页 |
-| Compatibility | 顶层 `engines.dsh`，并保留固定 `0.2.1-rc.2` DSH peers；rc.2 的实际兼容检查依赖 peer 声明 |
+| Compatibility | 顶层 `engines.dsh`，并保留固定 `0.2.2-rc.5` DSH peers；只声明本次验证的版本 |
 | Client entry | `dsh.client.platform=web`、导出 `./client`、Lazy-CJS ModuleLoader 工厂 id 与包名一致 |
 | Dependencies | 公共 registry 的固定版本；开发不依赖相邻 DSH checkout；共享库保持 external，不私带另一份 Host 单例 |
 | Browser externals | 仅 React 和 DSH 静态 UI 基线库；不滥用 `dsh.client.external` 引用其他功能插件 |
@@ -36,7 +36,7 @@
 ## 哪些不是必须复制的规范
 
 - 官方 monorepo 的 `@deepseek-ai/dsh-*` 命名、workspace ranges、全仓编译引用/覆盖率门槛不自动变成外部包的加载要求。
-- 某些社区插件使用的 `dsh-plugin.json` 不是 rc.2 核心 manifest，也不实施运行权限。本项目不发布未经社区 schema 验证的该文件。
+- 某些社区插件使用的 `dsh-plugin.json` 不是 RC5 核心 manifest，也不实施运行权限。本项目不发布未经社区 schema 验证的该文件。
 - `dsh.client.inject` 描述包依赖信息；真正服务依赖由 Cordis inject 控制，slot 声明由 slots.inject 等待。
 - 源码型 Git 包通常需 prepare 构建；本项目选择显式提交预构建产物，因此不会让用户在安装时运行插件构建或原生安装脚本。
 

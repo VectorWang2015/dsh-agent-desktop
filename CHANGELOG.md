@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 — DSH 0.2.2-rc.5 compatibility
+
+- Pin RC5 peers and Cordis 4.1.0, match the RC5 Node engine and supply the new DSH error development peer. No production code, worker or bundle changes.
+- Verify both TypeScript faces and real RC5 sandbox-policy admission with synthetic sessions. Use Node 24.23.0 and pnpm 11.28.5 for CI; no native desktop starts.
+
 ## 0.2.2 — DSH 0.2.1-rc.2 compatibility
 
 - Pin target DSH dependencies to 0.2.1-rc.2 and Cordis 4.0.5; remove the retired invariant development dependency.

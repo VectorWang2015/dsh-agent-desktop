@@ -4,8 +4,8 @@ Host-native background graphical sessions for AI, with a DSH sidebar monitor and
 
 **智能体使用独立桌面，软件和开发环境仍在原宿主上。** 不需要虚拟机或容器，也不承诺安全沙箱。
 
-- **插件版本**：0.2.2
-- **兼容 DSH**：0.2.1-rc.2（类型、单元测试和构建验证），暂不放宽到未测试版本；原生 GUI 实测基线仍为 DSH 0.1.7-rc.2，详见 [验收范围](<docs/validation.md>)
+- **插件版本**：0.2.3
+- **兼容 DSH**：0.2.2-rc.5（类型、单元测试和构建验证），暂不放宽到未测试版本；原生 GUI 实测基线仍为 DSH 0.1.7-rc.2，详见 [验收范围](<docs/validation.md>)
 - **运行环境**：Ubuntu 24.04 amd64、系统 Python 3.12；侧栏目前为中文 UI
 - **监控方式**：PNG 预览，最高 2 FPS；不是高帧率远程桌面产品
 
@@ -25,7 +25,7 @@ Selkies 2.0 的原生串流已经做过独立概念验证，但 **不是 0.1 后
 
 ## 安装：克隆后本地链接（开发用）
 
-先安装 DSH 0.2.1-rc.2，并使用其正常 Web profile。Node 版本需满足 `^22.19.0 || >=24.0.0`。
+先安装 DSH 0.2.2-rc.5，并使用其正常 Web profile。Node 版本需满足 `>=24.9.0`。
 
 ```bash
 git clone https://github.com/VectorWang2015/dsh-agent-desktop.git

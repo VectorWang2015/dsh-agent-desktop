@@ -1,6 +1,6 @@
 # 智能体桌面插件使用说明
 
-`dsh-agent-desktop` 0.2.2，兼容目标为 DSH 0.2.1-rc.2；类型、单元测试和构建已验证，Ubuntu 24.04 amd64 原生 GUI 实测基线仍为 DSH 0.1.7-rc.2，详见 [验收范围](<docs/validation.md>)。
+`dsh-agent-desktop` 0.2.3，兼容目标为 DSH 0.2.2-rc.5；类型、单元测试和构建已验证，Ubuntu 24.04 amd64 原生 GUI 实测基线仍为 DSH 0.1.7-rc.2，详见 [验收范围](<docs/validation.md>)。
 
 ## 这是什么
 
@@ -61,7 +61,7 @@ dsh plugin --profile web remove dsh-agent-desktop
 ```bash
 dsh plugin --profile web add 'github:VectorWang2015/dsh-agent-desktop#<commit>' --ignore-scripts
 # 或安装自己构建、校验过的 tarball
-dsh plugin --profile web add /absolute/path/to/dsh-agent-desktop-0.2.2.tgz
+dsh plugin --profile web add /absolute/path/to/dsh-agent-desktop-0.2.3.tgz
 ```
 
 Git 直装请保留 `--ignore-scripts`：pnpm 可能因为包中有开发用 `build` 命令而把 Git 包标记为需要构建，即使没有 prepare 钩子。这里已随 Git 提供构建产物，不需要授权该步骤。固定提交的 GitHub 包已用此方式验证入口和 locale 导出。
